@@ -41,11 +41,11 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache musl.cc toolchain
         id: tc-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /opt/${{ matrix.toolchain }}
           key: musl-cc-${{ matrix.toolchain }}
@@ -148,7 +148,7 @@ jobs:
       group: gh-pages-deploy
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download .ipk from release
         env:
